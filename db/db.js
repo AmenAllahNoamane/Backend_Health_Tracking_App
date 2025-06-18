@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 module.exports.connectToMongoDB =async()=>{
     mongoose.set("strictQuery",false)
-    mongoose.connect("mongodb://localhost:27017/health_tracking").then(
+    mongoose.connect(process.env.MongoUrl).then(
     ()=>{
         console.log("connect to db ")
     }).catch(
