@@ -14,6 +14,7 @@ const userSchema =new mongoose.Schema({
     caloriesGoal: Number,
     waterGoal: Number,
     image_user:{type:String,default:'User.png'},
+    role: { type: String, enum: ["client", "admin", "moderateur"] }
 
 
 },{timestamps:true})
