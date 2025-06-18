@@ -90,4 +90,88 @@ module.exports.addAdmin= async(req,res)=>{
     }
 }
 
+module.exports.getUserById= async(req,res)=>{
+    try {
+        const {id}=req.params;
+        const user=await userModel.findById(id);
+        if(!user){
+            throw new Error("User not found");
+            
+        }
 
+
+
+
+        res.status(200).json(user)
+    } catch (error) {
+        res.status(500).json({message:error.message})
+        
+    }
+}
+
+module.exports.getUserByEmail = async (req,res)=>{
+    try {
+        const {email} = req.body
+        const user = await userModel.find({email:email })
+        
+        if(! user){
+            throw new Error("User not found");            
+        }
+
+        res.status(200).json(user)
+    } catch (error) {
+        res.status(500).json({message : error.message})
+    }
+}
+
+
+module.exports.updateUserById= async(req,res)=>{
+    try {
+        const {id}=req.params;
+        const {name, age, height, weight, goal, activityLevel,waterGoal}=req.body;
+        const user=await userModel.findById(id);
+        if(!user){
+            throw new Error("User not found");
+            
+        }
+       const caloriesUpdated = user.caloriesGoal=user.calculateCaloriesNeeds();
+        console.log(caloriesUpdated)
+        const userUpdated= await userModel.findByIdAndUpdate(
+            id,
+            {$set:{name, age, height, weight, goal, activityLevel,waterGoal,
+
+                caloriesGoal:caloriesUpdated
+
+            }
+        }
+    )
+
+
+
+
+        res.status(200).json(userUpdated)
+    } catch (error) {
+        res.status(500).json({message:error.message})
+        
+    }
+}
+
+
+
+
+
+
+module.exports.deleteUserById= async (req,res)=>{
+    try {
+        const {id} = req.params
+        const user = await userModel.findByIdAndDelete(id)
+        
+        if(! user){
+            throw new Error("User not found");            
+        }
+
+        res.status(200).json(user)
+    } catch (error) {
+        res.status(500).json({message : error.message})
+    }
+}
