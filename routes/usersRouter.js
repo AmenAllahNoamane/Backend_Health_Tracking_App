@@ -12,10 +12,11 @@ router.post('/addUser',userController.addUser);
 router.post('/addAdmin',userController.addAdmin);
 
 router.post("/getUserByEmail",userController.getUserByEmail);
+
 router.put("/updateUser/:id",userController.updateUserById);
 
 
-router.delete('/delettUserById/:id',userController.deleteUserById);
+router.delete('/deleteUserById/:id',userController.deleteUserById);
 
 
 

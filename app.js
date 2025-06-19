@@ -8,7 +8,11 @@ require("dotenv").config() ///importation de la librairie dotenv pour la gestion
 const{connectToMongoDB}=require("./db/db")
 
 var indexRouter = require('./routes/index');
+//users Router
 var usersRouter = require('./routes/usersRouter');
+//foods Router
+var foodsRouter=require('./routes/foodRoutes')
+
 var osRouter = require('./routes/osRouter');
 
 
@@ -26,6 +30,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/foods',foodsRouter);
 app.use('/os', osRouter);
 
 
