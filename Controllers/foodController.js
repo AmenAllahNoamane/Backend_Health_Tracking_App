@@ -5,7 +5,7 @@ module.exports.getAllFoods= async(req,res)=>{
     try {
         const Foods=await foodModel.find();
         if(Foods.length==0){
-            throw new Error("Users not found");
+            throw new Error("Foods not found");
             
         }
 

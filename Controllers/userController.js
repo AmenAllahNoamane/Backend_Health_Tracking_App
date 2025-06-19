@@ -90,6 +90,37 @@ module.exports.addAdmin= async(req,res)=>{
     }
 }
 
+module.exports.addUserWithImage= async(req,res)=>{
+    try {
+        const userData={...req.body}
+        userData.role="client"
+        if(req.file){
+            const {filename}=req.file
+            userData.image_user=filename
+        }
+        const newUser= new userModel(userData);
+        // console.log(newUser);
+        newUser.caloriesGoal=newUser.calculateCaloriesNeeds();
+        console.log(newUser);
+
+        
+        const savedUser=await newUser.save();
+
+
+
+
+        res.status(200).json(savedUser);
+    } catch (error) {
+        res.status(500).json({message:error.message})
+        
+    }
+}
+
+
+
+
+
+
 module.exports.getUserById= async(req,res)=>{
     try {
         const {id}=req.params;

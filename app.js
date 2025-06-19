@@ -11,7 +11,10 @@ var indexRouter = require('./routes/index');
 //users Router
 var usersRouter = require('./routes/usersRouter');
 //foods Router
-var foodsRouter=require('./routes/foodRoutes')
+var foodsRouter=require('./routes/foodRouter')
+//activity router
+var activityRouter = require('./routes/activityRouter');
+
 
 var osRouter = require('./routes/osRouter');
 
@@ -31,6 +34,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/foods',foodsRouter);
+app.use('/activity',activityRouter);
 app.use('/os', osRouter);
 
 
