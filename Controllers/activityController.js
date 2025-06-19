@@ -64,6 +64,39 @@ module.exports.addActivity= async(req,res)=>{
     }
 }
 
+module.exports.updateActivityById= async(req,res)=>{
+    try {
+        const {id}=req.params;
+        const {name,met,category}=req.body;
+        const activity=await activityModel.findById(id);
+        if(!activity){
+            throw new Error("Activity not found");
+            
+        }
+      
+        
+        const activityUpdated= await activityModel.findByIdAndUpdate(
+            id,
+            {$set:{name,met,category
+            }
+        }
+    )
+
+
+
+
+        res.status(200).json(activityUpdated)
+    } catch (error) {
+        res.status(500).json({message:error.message})
+        
+    }
+}
+
+
+
+
+
+
 
 
 module.exports.deleteActivityById= async (req,res)=>{

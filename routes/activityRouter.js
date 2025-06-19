@@ -5,7 +5,7 @@ const activityController=require("../Controllers/activityController")
 router.get('/getAllActivity',activityController.getAllActivity);
 
 
-//router.get('/search',foodController.searchFood);
+
 
 router.post('/addActivity',activityController.addActivity);
 
@@ -13,7 +13,7 @@ router.post('/addActivity',activityController.addActivity);
 
 router.post("/getActivityByName",activityController.getActivityByName);
 
-//router.put("/updateFood/:id",foodController.updateFoodById);
+router.put("/updateActivity/:id",activityController.updateActivityById);
 
 
 router.delete('/deleteActivityById/:id',activityController.deleteActivityById);
