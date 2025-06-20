@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const exerciseSchema = new mongoose.Schema({
 userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-activity: String,
+activityName: String,
 duration: Number,
 caloriesBurned: Number,
 date: Date
