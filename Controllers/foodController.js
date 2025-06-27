@@ -67,12 +67,18 @@ module.exports.addFood= async(req,res)=>{
     name,
     calories,
     category,
+     protein,
+           fat,
+           carbs
         }=req.body;
        
         const newFood= new foodModel({
            name,
            calories,
            category,
+           protein,
+           fat,
+           carbs
         });
         // console.log(newUser);
 
@@ -92,7 +98,7 @@ module.exports.addFood= async(req,res)=>{
 module.exports.updateFoodById= async(req,res)=>{
     try {
         const {id}=req.params;
-        const {name,calories,category}=req.body;
+        const {name,calories,category,protein, fat,carbs}=req.body;
         const food=await foodModel.findById(id);
         if(!food){
             throw new Error("Food not found");
@@ -102,7 +108,9 @@ module.exports.updateFoodById= async(req,res)=>{
         
         const foodUpdated= await foodModel.findByIdAndUpdate(
             id,
-            {$set:{name,calories,category
+            {$set:{name,calories,category ,protein,
+           fat,
+           carbs
             }
         }
     )

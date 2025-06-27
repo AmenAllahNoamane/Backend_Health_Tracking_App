@@ -7,7 +7,10 @@ foodId: { type: mongoose.Schema.Types.ObjectId, ref: 'Food' },
 quantity: { type: Number, default: 1 } 
 }
 ],
-calories:Number,
+totalCalories:Number,
+totalProtein:Number,
+totalFat:Number,
+totalCarbs:Number,
 time:Date,
 mealType:{type:String,enum:['breakfast', 'lunch', 'dinner', 'snack']}
 

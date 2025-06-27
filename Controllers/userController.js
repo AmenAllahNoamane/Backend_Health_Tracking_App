@@ -1,7 +1,7 @@
 const userModel=require("../models/userModel");
 module.exports.getAllUsers= async(req,res)=>{
     try {
-        const userList=await userModel.find();
+        const userList=await userModel.find().populate("exercises");
         if(userList.length==0){
             throw new Error("Users not found");
             

@@ -2,6 +2,37 @@ const exerciseModel=require("../models/exerciseModel");
 const activityModel=require("../models/activityModel");
 const userModel=require("../models/userModel");
 
+module.exports.getAllExercise= async(req,res)=>{
+    try {
+        const Exercise=await exerciseModel.find().populate("userId");
+        if(Exercise.length==0){
+            throw new Error("Exercise not found");
+            
+        }
+
+
+
+
+        res.status(200).json(Exercise)
+    } catch (error) {
+        res.status(500).json({message:error.message})
+        
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 module.exports.addExercise =async(req,res)=>{
     try {
         const{ userId,activityName,duration,date}=req.body;
@@ -12,6 +43,7 @@ module.exports.addExercise =async(req,res)=>{
         }
         
         const user=await userModel.findById(userId);
+        console.log(user)
         
         if(!user){
             throw new Error("User not found");
@@ -25,7 +57,7 @@ module.exports.addExercise =async(req,res)=>{
 
     const newExercise=new exerciseModel({
         userId:userId,
-        activity:activityName,
+        activityName:activityName,
         duration,
         caloriesBurned,
         date:date|| new Date(),
@@ -36,6 +68,7 @@ module.exports.addExercise =async(req,res)=>{
     })
 
        const savedExercise=await newExercise.save();
+       await userModel.findByIdAndUpdate(userId, { $push: { exercises: newExercise._id }});
 
 
 
@@ -50,4 +83,26 @@ module.exports.addExercise =async(req,res)=>{
 
 
 
+}
+
+
+
+
+
+
+module.exports.deleteExerciseById= async (req,res)=>{
+    try {
+        const {id} = req.params
+        const exercise = await exerciseModel.findByIdAndDelete(id)
+        console.log(exercise)
+        
+        if(!exercise){
+            throw new Error("Exercise not found");            
+        }
+         await userModel.updateMany({}, { $pull: { exercises:exercise._id } });
+
+        res.status(200).json(exercise)
+    } catch (error) {
+        res.status(500).json({message : error.message})
+    }
 }
