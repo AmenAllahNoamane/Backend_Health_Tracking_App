@@ -18,7 +18,8 @@ var activityRouter = require('./routes/activityRouter');
 var exerciseRouter = require('./routes/exerciseRouter');
 //meal router
 var mealRouter = require('./routes/mealRouter');
-
+//daily router
+var dailyRouter = require('./routes/dailyRouter');
 var osRouter = require('./routes/osRouter');
 
 
@@ -40,6 +41,7 @@ app.use('/foods',foodsRouter);
 app.use('/activity',activityRouter);
 app.use('/exercise',exerciseRouter);
 app.use('/meals',mealRouter);
+app.use('/daily',dailyRouter);
 app.use('/os', osRouter);
 
 

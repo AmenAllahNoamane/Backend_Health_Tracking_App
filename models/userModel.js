@@ -17,6 +17,8 @@ const userSchema =new mongoose.Schema({
     role: { type: String, enum: ["client", "admin", "moderateur"] },
     exercises: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Exercise' }],
     meals: [{ type: mongoose.Schema.Types.ObjectId, ref: 'MealEntry' }],
+    dailyEntries: [{ type: mongoose.Schema.Types.ObjectId, ref: "DailyEntry" }]
+
 
 
 },{timestamps:true})

@@ -8,6 +8,8 @@ router.get("/daily",mealEntryController.getDailyMeals);
 
 router.post('/addMeal',mealEntryController.addMeal);
 
+router.put("/updateMeal/:id",mealEntryController.updateMeal);
+
 
 
 router.delete('/deleteMeal/:id',mealEntryController.deleteMealById)

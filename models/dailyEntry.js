@@ -12,9 +12,12 @@ date:{
 
 },
 totalCalories: { type: Number, default: 0 },
+caloriesBurned: { type: Number, default: 0 },
 totalWater: { type: Number, default: 0 }, // en litres ou ml selon ton choix
 sleepHours: { type: Number, default: 0 },
-notes: String
+notes: String,
+createdAt: { type: Date, default: Date.now }
+
 });
 
 dailyEntrySchema.index({ userId: 1, date: 1 }, { unique: true }); // un seul entry par jour et par user

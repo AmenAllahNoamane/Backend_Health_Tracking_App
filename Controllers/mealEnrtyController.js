@@ -128,3 +128,55 @@ module.exports.deleteMealById= async (req,res)=>{
         res.status(500).json({message : error.message})
     }
 }
+
+
+
+
+
+
+module.exports.updateMeal = async (req, res) => {
+try {
+const { id } = req.params; // l'ID du repas à modifier
+const { foods, mealType, time } = req.body;
+
+// 1. Trouver le repas existant
+const meal = await mealModel.findById(id);
+//console.log(meal)
+if (!meal) throw new Error("Repas non trouvé");
+
+// 2. Recalculer les valeurs nutritionnelles
+let totalCalories = 0;
+let totalProtein = 0;
+let totalFat = 0;
+let totalCarbs = 0;
+
+for (const item of foods) {
+  const food = await foodModel.findById(item.foodId);
+  if (!food) throw new Error(`Aliment introuvable : ${item.foodId}`);
+  const qty = item.quantity || 1;
+
+  totalCalories += food.calories * qty;
+  totalProtein += food.protein * qty;
+  totalFat += food.fat * qty;
+  totalCarbs += food.carbs * qty;
+}
+
+// 3. Mettre à jour les champs avec .set()
+meal.set({
+  foods,
+  mealType: mealType || meal.mealType,
+  time: time || meal.time,
+  calories: totalCalories,
+  totalProtein,
+  totalFat,
+  totalCarbs
+});
+
+// 4. Enregistrer la mise à jour
+await meal.save();
+
+res.status(200).json(meal);
+} catch (error) {
+res.status(500).json({ message: error.message });
+}
+};
